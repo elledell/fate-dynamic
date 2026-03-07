@@ -24,7 +24,7 @@ const Solutions = () => {
   ];
 
   return (
-    <div className="relative py-24 bg-slate-900 overflow-hidden isolate">
+    <div id="solutions" className="relative py-24 bg-slate-900 overflow-hidden isolate">
       
       {/* ==============================
           BACKGROUND IMAGE & ANIMATION

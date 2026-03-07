@@ -1,123 +1,111 @@
 import React from 'react';
-import { 
-  Database, LineChart, Cpu, Check, ArrowRight 
-} from 'lucide-react';
+import { Link } from 'react-router-dom'; // 1. Import Link from React Router
+import { Database, LineChart, Cpu, Check, ArrowRight } from 'lucide-react';
 
 const Services = () => {
-  const services = [
+  const servicesData = [
     {
-      tier: "Tier 1",
+      tier: "TIER 1",
       title: "Data Foundation",
-      price: "From $300",
-      desc: "For businesses drowning in spreadsheets. We clean your data and build a single source of truth.",
-      icon: <Database className="w-10 h-10 text-blue-600" />,
+      icon: <Database size={28} className="text-blue-600" />,
+      iconBg: "bg-blue-50",
+      description: "For businesses drowning in spreadsheets. We clean your data and build a single source of truth.",
       features: [
         "Data Audit & Cleanup",
         "Business Dashboards",
         "Data Warehousing",
         "Excel to SQL Migration"
-      ],
-      link: "#foundation"
+      ]
     },
     {
-      tier: "Tier 2",
+      tier: "TIER 2",
       title: "Decision Intelligence",
-      price: "From $500",
-      desc: "Move from guesswork to strategy. Forecast sales, spot churn, and optimize pricing.",
-      icon: <LineChart className="w-10 h-10 text-indigo-600" />,
+      icon: <LineChart size={28} className="text-indigo-600" />,
+      iconBg: "bg-indigo-50",
+      description: "Move from guesswork to strategy. Forecast sales, spot churn, and optimize pricing.",
       features: [
         "Sales Forecasting",
         "Inventory Demand Planning",
         "Customer Segmentation",
         "Marketing ROI Analysis"
-      ],
-      link: "#intelligence"
+      ]
     },
     {
-      tier: "Tier 3",
+      tier: "TIER 3",
       title: "Automation & AI",
-      price: "Retainers from $100/mo",
-      desc: "Stop manual busywork. We build custom bots to handle invoices, alerts, and reporting.",
-      icon: <Cpu className="w-10 h-10 text-emerald-600" />,
+      icon: <Cpu size={28} className="text-emerald-600" />,
+      iconBg: "bg-emerald-50",
+      description: "Stop manual busywork. We build custom bots to handle invoices, alerts, and reporting.",
       features: [
         "Workflow Automation (n8n)",
         "AI Chatbots for Data",
         "Document Parsing (Invoices)",
         "Automated Reporting"
-      ],
-      link: "#automation"
+      ]
     }
   ];
 
   return (
-    <div className="bg-slate-50 py-24" id="services">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section id="services" className="py-24 bg-slate-50 font-sans">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-base font-bold text-blue-600 tracking-wide uppercase">
-            Our Services
-          </h2>
-          <h3 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Start Small. Scale Smart.
-          </h3>
+          <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">How We Help You Grow</h2>
           <p className="mt-4 text-lg text-slate-600">
-            We don't sell complex models you don't need. We sell outcomes: 
-            clarity, leverage, and time back.
+            Start with the foundation, or jump straight to advanced AI automation. We meet you where you are.
           </p>
         </div>
 
-        {/* Service Cards */}
+        {/* Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {services.map((service, index) => (
+          {servicesData.map((service, index) => (
             <div 
               key={index} 
-              className="flex flex-col bg-white rounded-2xl shadow-sm border border-slate-200 p-8 hover:shadow-xl hover:border-blue-200 transition-all duration-300 group"
+              className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col h-full"
             >
-              {/* Icon & Tier Label */}
-              <div className="flex items-center justify-between mb-6">
-                <div className="p-3 bg-slate-50 rounded-xl group-hover:bg-blue-50 transition-colors">
+              
+              {/* Card Header (Icon & Tier Badge) */}
+              <div className="flex justify-between items-start mb-6">
+                <div className={`w-14 h-14 rounded-xl flex items-center justify-center ${service.iconBg}`}>
                   {service.icon}
                 </div>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 bg-slate-100 px-3 py-1 rounded-full">
+                <span className="px-3 py-1 bg-slate-100 text-slate-500 text-xs font-bold rounded-full tracking-wider">
                   {service.tier}
                 </span>
               </div>
 
-              {/* Title & Price */}
-              <h3 className="text-xl font-bold text-slate-900 mb-2">
-                {service.title}
-              </h3>
-              <div className="text-sm font-semibold text-blue-600 mb-4">
-                {service.price}
-              </div>
-              <p className="text-slate-600 mb-8 flex-grow">
-                {service.desc}
+              {/* Title & Description */}
+              <h3 className="text-xl font-bold text-slate-900 mb-3">{service.title}</h3>
+              <p className="text-slate-600 text-sm leading-relaxed mb-8 min-h-[60px]">
+                {service.description}
               </p>
 
-              {/* Feature List */}
-              <ul className="space-y-3 mb-8">
+              {/* Features List */}
+              <ul className="space-y-4 mb-8 flex-grow">
                 {service.features.map((feature, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-sm text-slate-600">
-                    <Check className="w-5 h-5 text-green-500 flex-shrink-0" />
-                    {feature}
+                  <li key={idx} className="flex items-start gap-3">
+                    <Check size={18} className="text-green-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-700 text-sm">{feature}</span>
                   </li>
                 ))}
               </ul>
 
-              {/* Action Button */}
-              <a 
-                href={service.link}
-                className="mt-auto w-full inline-flex justify-center items-center px-4 py-3 border border-slate-200 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-all duration-300"
+              {/* 2. Replaced the <a> tag with a <Link> navigating to /contact */}
+              <Link 
+                to="/contact" 
+                className="mt-auto flex items-center justify-center gap-2 w-full py-3.5 rounded-xl border border-slate-200 text-slate-700 font-semibold hover:border-blue-600 hover:text-blue-600 transition-colors group"
               >
-                Learn more <ArrowRight className="ml-2 w-4 h-4" />
-              </a>
+                Learn more 
+                <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+              </Link>
+
             </div>
           ))}
         </div>
 
       </div>
-    </div>
+    </section>
   );
 };
 

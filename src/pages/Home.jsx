@@ -10,7 +10,7 @@ import Contact from '../components/Contact'; // Import
 
 const Home = () => {
   return (
-    <div className="bg-white">
+    <div id="home" className="bg-white">
       <Hero />
       <Problem />
       <Solutions />
